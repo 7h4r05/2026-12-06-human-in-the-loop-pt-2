@@ -1,0 +1,64 @@
+SQL Generator:
+
+What query should I prepare?
+add new transaction for english customer
+[2026-12-03T15:07:38.675Z] GeneratorAgent._generate: messages [{"role": "system", "content": "You translate requests from a non-technical user into SQLite statements.\n\nRules:\n- Write a single statement that fulfils the request. It can read or change data.\n- Use only tables and columns from the provided schema.\n- Dates are ISO text, YYYY-MM-DD. Work out relative dates from the provided date.\n- For SELECT: list explicit columns, never use SELECT *.\n- For SELECT: use LIMIT 100 unless the query returns one aggregate row.\n- Never use LIMIT in UPDATE or DELETE.\n- Return only SQL in the 'sql' field, without Markdown or explanation."}, {"role": "user", "content": "Today is 2026-12-03.\nSchema: -- country_code: ISO 3166-1 alpha-2, for example 'PL' or 'DE'\nCREATE TABLE customers (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    country_code TEXT NOT NULL\n);\n\n-- status: 'new', 'paid' or 'cancelled'\nCREATE TABLE orders (\n    id INTEGER PRIMARY KEY,\n    customer_id INTEGER NOT NULL REFERENCES customers(id),\n    ordered_at TEXT NOT NULL,  -- ISO date, YYYY-MM-DD\n    status TEXT NOT NULL,\n    total REAL NOT NULL\n);\n\nCREATE INDEX idx_orders_ordered_at ON orders(ordered_at);\nCREATE INDEX idx_orders_status ON orders(status);\nCREATE INDEX idx_orders_customer_id ON orders(customer_id);\nCREATE INDEX idx_orders_total ON orders(total);\n"}, {"role": "user", "content": "Question: add new transaction for english customer"}]
+[2026-12-03T15:07:43.555Z] GeneratorAgent._generate: sql "INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 100.0 FROM customers WHERE country_code = 'GB' LIMIT 1"
+Generated query: INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 100.0 FROM customers WHERE country_code = 'GB' LIMIT 1
+Risk level: REVIEW
+Sent for review: a1aeebd9-4a94-4362-bde7-9dd0c3717f8c
+
+Approval:
+
+0 pending request(s). Type /pending to review them.
+
+[review] New approval request: a1aeebd9-4a94-4362-bde7-9dd0c3717f8c. Type /pending to review it.
+/pending
+1. INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 100.0 FROM customers WHERE country_code = 'GB' LIMIT 1 (risk: REVIEW)
+Pick a number (Enter = back): 1
+Conversation:
+  user: Question: add new transaction for english customer
+  assistant: INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 100.0 FROM customers WHERE country_code = 'GB' LIMIT 1
+SQL to run: INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 100.0 FROM customers WHERE country_code = 'GB' LIMIT 1
+Risk level: REVIEW, expires at: 2026-12-03T15:22:43+00:00
+[A]ccept / [R]eject / Enter = back? R
+Comment for the author (optional):
+Price is not valid
+Decision sent: rejected
+0 pending request(s). Type /pending to review them.
+
+SQL Generator:
+/inbox
+1. INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 100.0 FROM customers WHERE country_code = 'GB' LIMIT 1 (reviewer: Price is not valid)
+Pick a number (Enter = back): 1
+Conversation so far:
+  user: Question: add new transaction for english customer
+  assistant: INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 100.0 FROM customers WHERE country_code = 'GB' LIMIT 1
+  reviewer: Price is not valid
+[R]evise / [D]iscard / Enter = back? R
+Your correction (Enter = use the reviewer comment):
+Price should be $23.99
+[2026-12-03T15:08:24.217Z] GeneratorAgent._generate: messages [{"role": "system", "content": "You translate requests from a non-technical user into SQLite statements.\n\nRules:\n- Write a single statement that fulfils the request. It can read or change data.\n- Use only tables and columns from the provided schema.\n- Dates are ISO text, YYYY-MM-DD. Work out relative dates from the provided date.\n- For SELECT: list explicit columns, never use SELECT *.\n- For SELECT: use LIMIT 100 unless the query returns one aggregate row.\n- Never use LIMIT in UPDATE or DELETE.\n- Return only SQL in the 'sql' field, without Markdown or explanation."}, {"role": "user", "content": "Today is 2026-12-03.\nSchema: -- country_code: ISO 3166-1 alpha-2, for example 'PL' or 'DE'\nCREATE TABLE customers (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    country_code TEXT NOT NULL\n);\n\n-- status: 'new', 'paid' or 'cancelled'\nCREATE TABLE orders (\n    id INTEGER PRIMARY KEY,\n    customer_id INTEGER NOT NULL REFERENCES customers(id),\n    ordered_at TEXT NOT NULL,  -- ISO date, YYYY-MM-DD\n    status TEXT NOT NULL,\n    total REAL NOT NULL\n);\n\nCREATE INDEX idx_orders_ordered_at ON orders(ordered_at);\nCREATE INDEX idx_orders_status ON orders(status);\nCREATE INDEX idx_orders_customer_id ON orders(customer_id);\nCREATE INDEX idx_orders_total ON orders(total);\n"}, {"role": "user", "content": "Question: add new transaction for english customer"}, {"role": "assistant", "content": "INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 100.0 FROM customers WHERE country_code = 'GB' LIMIT 1"}, {"role": "user", "content": "The reviewer rejected the query. Comment: Price is not valid\nCorrection: Price should be $23.99"}]
+[2026-12-03T15:08:26.896Z] GeneratorAgent._generate: sql "INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 23.99 FROM customers WHERE country_code = 'GB' LIMIT 1"
+Generated query: INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 23.99 FROM customers WHERE country_code = 'GB' LIMIT 1
+Risk level: REVIEW
+Sent for review: cb19633f-16d5-46f0-bda0-8241e96ec849
+
+Approval:
+
+/pending
+1. INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 23.99 FROM customers WHERE country_code = 'GB' LIMIT 1 (risk: REVIEW)
+Pick a number (Enter = back): 1
+Conversation:
+  user: Question: add new transaction for english customer
+  assistant: INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 100.0 FROM customers WHERE country_code = 'GB' LIMIT 1
+  user: The reviewer rejected the query. Comment: Price is not valid
+Correction: Price should be $23.99
+  assistant: INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 23.99 FROM customers WHERE country_code = 'GB' LIMIT 1
+SQL to run: INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 23.99 FROM customers WHERE country_code = 'GB' LIMIT 1
+Risk level: REVIEW, expires at: 2026-12-03T15:23:26+00:00
+[A]ccept / [R]eject / Enter = back? A
+Decision sent: approved
+
+SQL Generator:
+[review] Approved and executed: INSERT INTO orders (customer_id, ordered_at, status, total) SELECT id, '2026-12-03', 'new', 23.99 FROM customers WHERE country_code = 'GB' LIMIT 1 (rows affected: 0)

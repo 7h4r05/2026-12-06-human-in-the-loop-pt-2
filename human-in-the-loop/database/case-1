@@ -1,0 +1,68 @@
+SQL Generator:
+What query should I prepare?
+Delete all german customers
+[2026-12-03T15:02:00.121Z] GeneratorAgent._generate: messages [{"role": "system", "content": "You translate requests from a non-technical user into SQLite statements.\n\nRules:\n- Write a single statement that fulfils the request. It can read or change data.\n- Use only tables and columns from the provided schema.\n- Dates are ISO text, YYYY-MM-DD. Work out relative dates from the provided date.\n- For SELECT: list explicit columns, never use SELECT *.\n- For SELECT: use LIMIT 100 unless the query returns one aggregate row.\n- Never use LIMIT in UPDATE or DELETE.\n- Return only SQL in the 'sql' field, without Markdown or explanation."}, {"role": "user", "content": "Today is 2026-12-03.\nSchema: -- country_code: ISO 3166-1 alpha-2, for example 'PL' or 'DE'\nCREATE TABLE customers (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    country_code TEXT NOT NULL\n);\n\n-- status: 'new', 'paid' or 'cancelled'\nCREATE TABLE orders (\n    id INTEGER PRIMARY KEY,\n    customer_id INTEGER NOT NULL REFERENCES customers(id),\n    ordered_at TEXT NOT NULL,  -- ISO date, YYYY-MM-DD\n    status TEXT NOT NULL,\n    total REAL NOT NULL\n);\n\nCREATE INDEX idx_orders_ordered_at ON orders(ordered_at);\nCREATE INDEX idx_orders_status ON orders(status);\nCREATE INDEX idx_orders_customer_id ON orders(customer_id);\nCREATE INDEX idx_orders_total ON orders(total);\n"}, {"role": "user", "content": "Question: Delete all german customers"}]
+[2026-12-03T15:02:05.041Z] GeneratorAgent._generate: sql "DELETE FROM customers WHERE country_code = 'DE'"
+Generated query: DELETE FROM customers WHERE country_code = 'DE'
+Risk level: REVIEW
+Sent for review: 87971024-91b7-4d4e-afd5-78d0f22efd7d
+
+Approval:
+[review] New approval request: 87971024-91b7-4d4e-afd5-78d0f22efd7d. Type /pending to review it.
+/pending
+1. DELETE FROM customers WHERE country_code = 'DE' (risk: REVIEW)
+Pick a number (Enter = back): 1
+Conversation:
+  user: Question: Delete all german customers
+  assistant: DELETE FROM customers WHERE country_code = 'DE'
+SQL to run: DELETE FROM customers WHERE country_code = 'DE'
+Risk level: REVIEW, expires at: 2026-12-03T15:17:05+00:00
+[A]ccept / [R]eject / Enter = back? R
+Comment for the author (optional):
+Only remove users older than 1 year
+Decision sent: rejected
+
+SQL Generator:
+What query should I prepare?
+
+[review] Rejected: DELETE FROM customers WHERE country_code = 'DE' (reviewer: Only remove users older than 1 year)
+
+You have 1 rejected requests. Type /inbox to handle them.
+What query should I prepare?
+/inbox
+1. DELETE FROM customers WHERE country_code = 'DE' (reviewer: Only remove users older than 1 year)
+Pick a number (Enter = back): 1
+Conversation so far:
+  user: Question: Delete all german customers
+  assistant: DELETE FROM customers WHERE country_code = 'DE'
+  reviewer: Only remove users older than 1 year
+[R]evise / [D]iscard / Enter = back? R
+Your correction (Enter = use the reviewer comment):
+
+[2026-12-03T15:02:30.583Z] GeneratorAgent._generate: messages [{"role": "system", "content": "You translate requests from a non-technical user into SQLite statements.\n\nRules:\n- Write a single statement that fulfils the request. It can read or change data.\n- Use only tables and columns from the provided schema.\n- Dates are ISO text, YYYY-MM-DD. Work out relative dates from the provided date.\n- For SELECT: list explicit columns, never use SELECT *.\n- For SELECT: use LIMIT 100 unless the query returns one aggregate row.\n- Never use LIMIT in UPDATE or DELETE.\n- Return only SQL in the 'sql' field, without Markdown or explanation."}, {"role": "user", "content": "Today is 2026-12-03.\nSchema: -- country_code: ISO 3166-1 alpha-2, for example 'PL' or 'DE'\nCREATE TABLE customers (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    country_code TEXT NOT NULL\n);\n\n-- status: 'new', 'paid' or 'cancelled'\nCREATE TABLE orders (\n    id INTEGER PRIMARY KEY,\n    customer_id INTEGER NOT NULL REFERENCES customers(id),\n    ordered_at TEXT NOT NULL,  -- ISO date, YYYY-MM-DD\n    status TEXT NOT NULL,\n    total REAL NOT NULL\n);\n\nCREATE INDEX idx_orders_ordered_at ON orders(ordered_at);\nCREATE INDEX idx_orders_status ON orders(status);\nCREATE INDEX idx_orders_customer_id ON orders(customer_id);\nCREATE INDEX idx_orders_total ON orders(total);\n"}, {"role": "user", "content": "Question: Delete all german customers"}, {"role": "assistant", "content": "DELETE FROM customers WHERE country_code = 'DE'"}, {"role": "user", "content": "The reviewer rejected the query. Comment: Only remove users older than 1 year\nCorrection: keep the original request and apply the reviewer comment"}]
+[2026-12-03T15:02:32.146Z] GeneratorAgent._generate: sql "DELETE FROM customers WHERE id IN ( SELECT customer_id FROM orders WHERE ordered_at < DATE('now', '-1 year') )"
+Generated query: DELETE FROM customers WHERE id IN ( SELECT customer_id FROM orders WHERE ordered_at < DATE('now', '-1 year') )
+Risk level: REVIEW
+Sent for review: 164902c5-93d6-4a48-8f9e-441d5887282f
+
+Approval:
+review] New approval request: 164902c5-93d6-4a48-8f9e-441d5887282f. Type /pending to review it.
+/pending
+1. DELETE FROM customers WHERE id IN ( SELECT customer_id FROM orders WHERE ordered_at < DATE('now', '-1 year') ) (risk: REVIEW)
+Pick a number (Enter = back): 1
+Conversation:
+  user: Question: Delete all german customers
+  assistant: DELETE FROM customers WHERE country_code = 'DE'
+  user: The reviewer rejected the query. Comment: Only remove users older than 1 year
+Correction: keep the original request and apply the reviewer comment
+  assistant: DELETE FROM customers WHERE id IN ( SELECT customer_id FROM orders WHERE ordered_at < DATE('now', '-1 year') )
+SQL to run: DELETE FROM customers WHERE id IN ( SELECT customer_id FROM orders WHERE ordered_at < DATE('now', '-1 year') )
+Risk level: REVIEW, expires at: 2026-12-03T15:17:32+00:00
+[A]ccept / [R]eject / Enter = back? A
+Decision sent: approved
+
+SQL Generator:
+What query should I prepare?
+
+[review] Approved and executed: DELETE FROM customers WHERE id IN ( SELECT customer_id FROM orders WHERE ordered_at < DATE('now', '-1 year') ) (rows affected: 0)
+

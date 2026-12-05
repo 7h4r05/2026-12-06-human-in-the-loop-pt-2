@@ -1,0 +1,36 @@
+SQL Generator:
+What query should I prepare?
+Delete customers from ireland
+[2026-12-03T15:10:17.241Z] GeneratorAgent._generate: messages [{"role": "system", "content": "You translate requests from a non-technical user into SQLite statements.\n\nRules:\n- Write a single statement that fulfils the request. It can read or change data.\n- Use only tables and columns from the provided schema.\n- Dates are ISO text, YYYY-MM-DD. Work out relative dates from the provided date.\n- For SELECT: list explicit columns, never use SELECT *.\n- For SELECT: use LIMIT 100 unless the query returns one aggregate row.\n- Never use LIMIT in UPDATE or DELETE.\n- Return only SQL in the 'sql' field, without Markdown or explanation."}, {"role": "user", "content": "Today is 2026-12-03.\nSchema: -- country_code: ISO 3166-1 alpha-2, for example 'PL' or 'DE'\nCREATE TABLE customers (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    country_code TEXT NOT NULL\n);\n\n-- status: 'new', 'paid' or 'cancelled'\nCREATE TABLE orders (\n    id INTEGER PRIMARY KEY,\n    customer_id INTEGER NOT NULL REFERENCES customers(id),\n    ordered_at TEXT NOT NULL,  -- ISO date, YYYY-MM-DD\n    status TEXT NOT NULL,\n    total REAL NOT NULL\n);\n\nCREATE INDEX idx_orders_ordered_at ON orders(ordered_at);\nCREATE INDEX idx_orders_status ON orders(status);\nCREATE INDEX idx_orders_customer_id ON orders(customer_id);\nCREATE INDEX idx_orders_total ON orders(total);\n"}, {"role": "user", "content": "Question: Delete customers from ireland"}]
+[2026-12-03T15:10:18.068Z] GeneratorAgent._generate: sql "DELETE FROM customers WHERE country_code = 'IE'"
+Generated query: DELETE FROM customers WHERE country_code = 'IE'
+Risk level: REVIEW
+Sent for review: 06689cfd-623d-49ca-a838-33469ccf0f6c
+
+
+Approval:
+[review] New approval request: 06689cfd-623d-49ca-a838-33469ccf0f6c. Type /pending to review it.
+/pending
+1. DELETE FROM customers WHERE country_code = 'IE' (risk: REVIEW)
+Pick a number (Enter = back): 1
+Conversation:
+  user: Question: Delete customers from ireland
+  assistant: DELETE FROM customers WHERE country_code = 'IE'
+SQL to run: DELETE FROM customers WHERE country_code = 'IE'
+Risk level: REVIEW, expires at: 2026-12-03T15:25:18+00:00
+[A]ccept / [R]eject / Enter = back? R
+Comment for the author (optional):
+
+Decision sent: rejected
+
+SQL Generator:
+[review] Rejected: DELETE FROM customers WHERE country_code = 'IE' (reviewer: no comment)
+/inbox
+1. DELETE FROM customers WHERE country_code = 'IE' (reviewer: no comment)
+Pick a number (Enter = back): 1
+Conversation so far:
+  user: Question: Delete customers from ireland
+  assistant: DELETE FROM customers WHERE country_code = 'IE'
+  reviewer: no comment
+[R]evise / [D]iscard / Enter = back? D
+Request discarded.
